@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure UDP Chat | Muhammed Orhantekin</title>
+<meta name="title-tr" content="Secure UDP Chat | Muhammed Orhantekin"><meta name="title-en" content="Secure UDP Chat | Muhammed Orhantekin">
+<meta name="description" content="Kullanıcıların UDP üzerinden şifreli mesajlaştığı, terminalde çalışan Python sohbet uygulaması. Bir Server ve her kullanıcı için ayrı çalışan bir Client&#x27;tan oluşur; ağ güvenliği dersi ödevidir.">
+<meta property="og:title" content="Secure UDP Chat | Muhammed Orhantekin"><meta property="og:description" content="Kullanıcıların UDP üzerinden şifreli mesajlaştığı, terminalde çalışan Python sohbet uygulaması. Bir Server ve her kullanıcı için ayrı çalışan bir Client&#x27;tan oluşur; ağ güvenliği dersi ödevidir.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://muhammedorhantekin.github.io/projeler/secure-udp-chat/">
+<link rel="canonical" href="https://muhammedorhantekin.github.io/projeler/secure-udp-chat/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mo-theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('mo-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" rel="stylesheet">
+<link href="/assets/site.css" rel="stylesheet">
+</head>
+<body class="">
+<a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">Muhammed Orhantekin</a>
+<nav class="nav" id="nav" aria-label="Ana menü" data-en-label="Main menu"><a class="link" href="/hakkimda/" data-en="About">Hakkımda</a><a class="link" href="/deneyim/" data-en="Experience">Deneyim</a><a class="link" href="/projeler/" aria-current="page" data-en="Projects">Projeler</a><a class="link" href="/yazilar/" data-en="Writing">Yazılar</a><a class="link" href="/iletisim/" data-en="Contact">İletişim</a></nav>
+<div class="tools"><div class="lang" role="group" aria-label="Dil" data-en-label="Language"><button type="button" data-l="tr" aria-pressed="true">TR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<button class="icon-btn" id="theme" type="button" aria-label="Temayı değiştir" data-en-label="Change theme"><i class="ti ti-sun" aria-hidden="true"></i></button>
+<button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü" data-en-label="Menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button></div>
+</div></header>
+<main id="main">
+<div class="wrap">
+<a class="back" href="/projeler/"><i class="ti ti-arrow-left" aria-hidden="true"></i><span data-en="Projects">Projeler</span></a>
+<header class="d-head"><span class="year">2026</span><h1>Secure UDP Chat</h1><p class="lead" data-en="A terminal-based Python chat where users exchange encrypted messages over UDP. It has one Server and one Client per user, and was built for a network security course.">Kullanıcıların UDP üzerinden şifreli mesajlaştığı, terminalde çalışan Python sohbet uygulaması. Bir Server ve her kullanıcı için ayrı çalışan bir Client&#x27;tan oluşur; ağ güvenliği dersi ödevidir.</p><ul class="tags"><li><span data-en="Security">Güvenlik</span></li></ul></header>
+
+<section class="d-sec"><h2 data-en="Architecture">Mimari</h2><div class="archbox"><svg class="arch" viewBox="0 0 728 233" role="img" aria-label="Secure UDP Chat mimari şeması" data-en-label="Secure UDP Chat architecture diagram"><path class="e" d="M138 109.0C144.0 109.0 144.0 109.0 150 109.0"/><path class="f" d="M138 109.0C144.0 109.0 144.0 109.0 150 109.0"/><path class="e" d="M278 109.0C289.0 109.0 289.0 109.0 300 109.0"/><path class="f" d="M278 109.0C289.0 109.0 289.0 109.0 300 109.0"/><path class="e" d="M364.0 133L364.0 175"/><path class="e" d="M428 109.0C439.0 109.0 439.0 109.0 450 109.0"/><path class="f" d="M428 109.0C439.0 109.0 439.0 109.0 450 109.0"/><path class="e" d="M578 109.0C584.0 109.0 584.0 109.0 590 109.0"/><path class="f" d="M578 109.0C584.0 109.0 584.0 109.0 590 109.0"/><g class="n"><rect x="10" y="85" width="128" height="48" rx="11"/><text x="74.0" y="106" data-en="Client A">İstemci A</text><text class="s" x="74.0" y="122" data-en="sender">gönderen</text></g><g class="n key"><rect x="150" y="85" width="128" height="48" rx="11"/><text x="214.0" y="106" data-en="Encrypt, sign">Şifrele, imzala</text><text class="s" x="214.0" y="122" data-en="AES-GCM, RSA-PSS">AES-GCM, RSA-PSS</text></g><g class="n"><rect x="300" y="85" width="128" height="48" rx="11"/><text x="364.0" y="106" data-en="Server">Sunucu</text><text class="s" x="364.0" y="122" data-en="relay only">yalnızca iletir</text></g><g class="n"><rect x="300" y="175" width="128" height="48" rx="11"/><text x="364.0" y="196" data-en="Replay check">Replay denetimi</text><text class="s" x="364.0" y="212" data-en="60 s, message ID">60 sn, mesaj kimliği</text></g><g class="n key"><rect x="450" y="85" width="128" height="48" rx="11"/><text x="514.0" y="106" data-en="Verify, decrypt">Doğrula, çöz</text><text class="s" x="514.0" y="122" data-en="RSA-OAEP">RSA-OAEP</text></g><g class="n"><rect x="590" y="85" width="128" height="48" rx="11"/><text x="654.0" y="106" data-en="Client B">İstemci B</text><text class="s" x="654.0" y="122" data-en="recipient">alıcı</text></g></svg></div></section>
+<div class="cols"><div>
+<section class="blk"><h2 data-en="Problem">Problem</h2><p data-en="UDP neither prevents packet loss or duplication, nor encrypts packets, nor verifies the sender. The goal was a chat on this transport where only the recipient can read a message, with sender verification, replay protection and a limit on password attempts.">UDP paket kaybını ve tekrarını engellemez, paketi şifrelemez ve gönderenini doğrulamaz. Amaç, mesajı yalnızca alıcının okuyabildiği bir sohbeti bu taşıma katmanında kurmak; gönderen doğrulaması, replay koruması ve parola denemesi sınırı sağlamaktır.</p></section>
+<section class="blk"><h2 data-en="What I built">Ne yaptım</h2><ul class="dots"><li><span data-en="Wrote the Server and Client in Python 3 on top of UDP sockets.">Server ve Client&#x27;ı Python 3 ile socket üzerinden UDP&#x27;de çalışacak şekilde yazdım.</span></li><li><span data-en="Implemented hybrid encryption with the cryptography package: messages use AES-256-GCM, the AES key is wrapped with RSA-OAEP, and packets are signed with RSA-PSS.">Mesajları AES-256-GCM ile, AES anahtarını RSA-OAEP ile şifreleyen ve RSA-PSS ile imzalayan hibrit şifrelemeyi cryptography paketiyle kurdum.</span></li><li><span data-en="Added replay protection with a 60-second timestamp window and message ID checks.">60 saniyelik zaman damgası ve message ID denetimiyle replay korumasını yazdım.</span></li></ul></section>
+<section class="blk"><h2 data-en="Key decisions">Önemli kararlar</h2><ul class="dots"><li><span data-en="Hybrid encryption: the message uses AES-GCM and the AES key uses RSA-OAEP, so the Server cannot read messages.">Hibrit şifreleme: mesaj AES-GCM, AES anahtarı RSA-OAEP ile şifrelenir; Server mesajı okuyamaz.</span></li><li><span data-en="Timestamp and message ID: packets older than 60 seconds or already seen are rejected, at the cost of the Server keeping IDs in memory.">Zaman damgası ve message ID: 60 saniyeden eski ya da görülmüş paket reddedilir; bedeli Server&#x27;ın kimlikleri bellekte tutmasıdır.</span></li></ul></section>
+</div><aside class="side"><div class="card"><p class="k" data-en="Technologies">Teknolojiler</p><ul class="chips"><li>Python 3</li><li>socket</li><li>threading</li><li>cryptography</li><li>hashlib</li><li>hmac</li><li>json</li><li>base64</li></ul></div></aside></div>
+<a class="next" href="/projeler/smart-farming/"><div><span data-en="Next project">Sonraki proje</span><b>Smart Farming Assistant</b></div><i class="ti ti-arrow-right" aria-hidden="true" style="font-size:24px"></i></a>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="ft"><span class="sig">Muhammed Orhantekin</span><div class="socials"><a href="https://github.com/MuhammedOrhantekin" target="_blank" rel="noopener" aria-label="GitHub"><i class="ti ti-brand-github" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/MuhammedOrhantekin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a><a href="https://medium.com/search?q=Muhammed%20Orhantekin" target="_blank" rel="noopener" aria-label="Medium"><i class="ti ti-brand-medium" aria-hidden="true"></i></a><a href="mailto:muhammedorhantekin7474@gmail.com" aria-label="E-posta" data-en-label="Email"><i class="ti ti-mail" aria-hidden="true"></i></a></div></div>
+<p class="copy">© 2026 Muhammed Orhantekin</p></div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
