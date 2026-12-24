@@ -23,8 +23,8 @@ img{max-width:100%;display:block}
 .home .site-header{position:absolute;left:0;right:0;background:transparent;border-bottom-color:transparent;backdrop-filter:none}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.02em}
-.brand .mono{width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--on-ac);display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:-.04em;transition:transform .2s}
-.brand:hover .mono{transform:rotate(-8deg)}
+.brand .mono{font-family:var(--sig);font-style:italic;font-weight:400;font-size:34px;line-height:1;color:var(--ac);letter-spacing:-.02em;margin-right:-2px;transition:transform .2s}
+.brand:hover .mono{transform:translateY(-1px) rotate(-6deg)}
 .nav{display:flex;align-items:center;gap:24px;margin-left:auto;margin-right:8px}
 .nav a.link{font-weight:600;font-size:14px;color:var(--mu);padding:4px 0;border-bottom:2px solid transparent;transition:color .15s}
 .nav a.link:hover{color:var(--tx)}
@@ -120,6 +120,20 @@ img{max-width:100%;display:block}
 .jcard .jrole{font-size:13px;font-weight:600;color:var(--mu)}
 .jcard .what{font-size:15.5px;font-weight:700;line-height:1.35;margin-top:14px}
 .jcard .when{font-size:13px;color:var(--mu);margin-top:auto;padding-top:14px}
+
+.page-top{padding-top:56px}
+.footnote{display:flex;align-items:center;gap:8px;margin-top:44px;padding-top:20px;border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
+.contact-head{text-align:center}.contact-head p{margin-left:auto;margin-right:auto}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.ccard{background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.cname{font-size:19px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ccard .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.plinks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.plink{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;transition:border-color .18s}
+.plink:hover{border-color:var(--ac)}.plink:hover .arrow{color:var(--ac);transform:translate(2px,-2px)}
+.plink>i:first-child{font-size:22px;color:var(--ac)}
+.plink span{display:flex;flex-direction:column;flex:1;min-width:0}.plink b{font-size:15px}.plink small{font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis}
+.plink .arrow{font-size:17px}
 
 /* project rows */
 .rows{display:flex;flex-direction:column;gap:16px;margin-top:34px}
@@ -264,7 +278,7 @@ svg.arch{width:100%;height:auto;display:block}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 @media (max-width:860px){
- .fgrid,.jgrid,.prow,.cols,.about-top,.skills,.two,.pgrid,.works{grid-template-columns:1fr}
+ .fgrid,.jgrid,.prow,.cols,.about-top,.skills,.two,.pgrid,.works,.cgrid,.plinks{grid-template-columns:1fr}
  .fcard.wide,.work.full{grid-column:auto}
  .prow.rev .vis{order:0}
  .role{grid-template-columns:1fr}.role .when{text-align:left;padding:0 0 8px 30px}
