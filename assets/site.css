@@ -57,6 +57,11 @@ img{max-width:100%;display:block}
 .socials a{display:grid;place-items:center;font-size:24px;color:var(--mu);padding:4px;transition:color .15s,transform .15s}
 .socials a:hover{color:var(--ac);transform:translateY(-2px)}
 
+/* icon tooltips */
+.socials a{position:relative}
+.socials a::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);white-space:nowrap;background:var(--tx);color:var(--bg);font:700 12px var(--sans);padding:5px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.socials a:hover::after,.socials a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 24px 70px;border-bottom:1px solid var(--ln);overflow:hidden}
 .hero::before{content:"";position:absolute;left:50%;top:46%;width:min(900px,90vw);height:420px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 16%,transparent),color-mix(in srgb,#6C8CFF 8%,transparent) 55%,transparent);filter:blur(10px);pointer-events:none}
@@ -198,7 +203,7 @@ svg.arch{width:100%;height:auto;display:block}
 .work h3{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px}
 .work h3 i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--bg);border:1px solid var(--ln);color:var(--ac)}
 .work p{color:var(--mu);font-size:14px}
-.work .chips{margin-top:auto;padding-top:2px}
+.work .chips{padding-top:4px}
 .work .chips li{font-size:12px;padding:1px 8px}
 
 /* about */

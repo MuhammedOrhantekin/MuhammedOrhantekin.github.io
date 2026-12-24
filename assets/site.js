@@ -27,6 +27,7 @@
     root.lang = l;
     nodes.forEach(function (n) { n.textContent = l === 'en' ? n.dataset.en : n.dataset.tr; });
     attrNodes.forEach(function (n) { n.setAttribute('aria-label', l === 'en' ? n.dataset.enLabel : n.dataset.trLabel); });
+    document.querySelectorAll('[data-tip-en]').forEach(function (n) { if (!n.dataset.tipTr) n.dataset.tipTr = n.dataset.tip; n.dataset.tip = l === 'en' ? n.dataset.tipEn : n.dataset.tipTr; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
     var t = document.querySelector('meta[name=title-en]');
     if (t) document.title = l === 'en' ? t.content : document.querySelector('meta[name=title-tr]').content;
