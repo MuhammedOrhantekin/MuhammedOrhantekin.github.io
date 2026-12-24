@@ -1,5 +1,6 @@
 (function () {
   var root = document.documentElement;
+  root.classList.add('js');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -62,6 +63,16 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
     function fallback() { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); done(); }
   });
+
+  /* reveal sections and cards once, as they scroll into view */
+  var rv = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)) rv.forEach(function (n) { n.classList.add('shown'); });
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('shown'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    rv.forEach(function (n) { io.observe(n); });
+  }
 
   /* hero: typed titles */
   var ty = document.getElementById('typed');
