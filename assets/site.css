@@ -23,8 +23,8 @@ img{max-width:100%;display:block}
 .home .site-header{position:absolute;left:0;right:0;background:transparent;border-bottom-color:transparent;backdrop-filter:none}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.02em}
-.brand .mono{font-family:var(--sig);font-style:italic;font-weight:400;font-size:34px;line-height:1;color:var(--ac);letter-spacing:-.02em;margin-right:-2px;transition:transform .2s}
-.brand:hover .mono{transform:translateY(-1px) rotate(-6deg)}
+.brand .mono{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ac);display:grid;place-items:center;font-family:var(--sig);font-style:italic;font-weight:400;font-size:24px;line-height:1;color:var(--ac);padding:0 2px 1px 0;flex:none;transition:transform .2s,background .2s}
+.brand:hover .mono{transform:rotate(-8deg);background:color-mix(in srgb,var(--ac) 12%,transparent)}
 .nav{display:flex;align-items:center;gap:24px;margin-left:auto;margin-right:8px}
 .nav a.link{font-weight:600;font-size:14px;color:var(--mu);padding:4px 0;border-bottom:2px solid transparent;transition:color .15s}
 .nav a.link:hover{color:var(--tx)}
@@ -131,9 +131,23 @@ img{max-width:100%;display:block}
 .plinks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .plink{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;transition:border-color .18s}
 .plink:hover{border-color:var(--ac)}.plink:hover .arrow{color:var(--ac);transform:translate(2px,-2px)}
-.plink>i:first-child{font-size:22px;color:var(--ac)}
 .plink span{display:flex;flex-direction:column;flex:1;min-width:0}.plink b{font-size:15px}.plink small{font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis}
 .plink .arrow{font-size:17px}
+
+.bi{width:1em;height:1em;fill:currentColor;display:block;transition:fill .15s}
+.socials a:hover .bi-linkedin,.plink:hover .bi-linkedin{fill:#0A66C2}
+.socials a:hover .bi-gmail,.plink:hover .bi-gmail{fill:#EA4335}
+.socials a:hover .bi-github,.socials a:hover .bi-medium{fill:var(--tx)}
+.socials a:hover{color:var(--tx)}
+.gh-link .bi{width:20px;height:20px}.btn .bi,.all .bi{width:18px;height:18px}
+.ptitle{font-size:clamp(30px,4.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin-bottom:30px}
+.cpanel{margin-top:34px;background:color-mix(in srgb,var(--s1) 55%,transparent);border:1px solid var(--ln);border-radius:24px;padding:22px}
+.cpanel .cgrid{margin-top:0}
+.chd{display:flex;align-items:center;gap:14px}
+.ibox{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ac) 14%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);color:var(--ac);font-size:22px}
+.ibox .bi{width:21px;height:21px}
+.chd .k{margin:0}.chd .cname{font-size:17px;margin:2px 0 0}
+.plink .bi{width:22px;height:22px;color:var(--tx);flex:none}
 
 /* project rows */
 .rows{display:flex;flex-direction:column;gap:16px;margin-top:34px}
@@ -286,4 +300,4 @@ svg.arch{width:100%;height:auto;display:block}
  .side{position:static}
  .vis{min-height:240px}
 }
-@media (max-width:520px){.wrap{padding:0 18px}.tools .lang{display:none}.ft{flex-direction:column;align-items:flex-start}}
+@media (max-width:520px){.brand .bname{display:none}.wrap{padding:0 18px}.tools .lang{display:none}.ft{flex-direction:column;align-items:flex-start}}
