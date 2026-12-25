@@ -376,9 +376,6 @@ svg.arch{width:100%;height:auto;display:block}
 @media (max-width:520px){.fcard .fv{padding:22px 22px 0;height:240px}.fcard.wide .fv{height:270px}.fcard .phones .phone{width:42%;max-width:140px}.fcard .phones{width:100%}}
 
 /* diagram playback */
-.ah{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.ah h2{margin:0}
-.replay{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--ln);border-radius:999px;background:var(--s1);font:700 13.5px var(--sans);color:var(--tx);cursor:pointer;transition:border-color .15s,color .15s}
-.replay[hidden]{display:none}.replay:hover{color:var(--ac);border-color:var(--ac)}
 .arch .run{display:none}
 .anim .arch .st{opacity:0}
 .anim.play .arch .st{animation:stin .4s ease-out both;animation-delay:calc(var(--i)*.26s + .1s)}

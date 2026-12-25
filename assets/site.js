@@ -93,13 +93,12 @@
   }
 
   /* architecture diagram: builds itself in the order data flows */
-  var box = document.querySelector('.archbox'), rp = document.querySelector('.replay');
+  var box = document.querySelector('.archbox');
   if (box && !reduce && 'IntersectionObserver' in window) {
     box.classList.add('anim');
     var play = function () { box.classList.remove('play'); void box.offsetWidth; box.classList.add('play'); };
     var ao = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { play(); ao.disconnect(); } }, { threshold: .35 });
     ao.observe(box);
-    rp.hidden = false; rp.addEventListener('click', play);
   }
 
   /* experience: the timeline fills as you scroll */
