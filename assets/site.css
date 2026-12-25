@@ -371,7 +371,7 @@ svg.arch{width:100%;height:auto;display:block}
 }
 @media (max-width:640px){.d-hero .phones{flex-wrap:wrap}.d-hero .phones .phone{flex:0 0 calc(50% - 8px)}}
 @media (max-width:860px){.bgart svg{width:150px;opacity:.5}}
-@media (max-width:520px){.phones{gap:10px}.vis .phones .phone{width:148px}.d-hero:has(.browser){padding:14px;min-height:0}.brand .bname{display:none}.wrap{padding:0 18px}.tools .lang{display:none}.ft{flex-direction:column;align-items:flex-start}}
+@media (max-width:520px){.phones{gap:10px}.vis .phones .phone{width:148px}.d-hero:has(.browser){padding:14px;min-height:0}.brand .bname{display:none}.wrap{padding-left:18px;padding-right:18px}.ft{flex-direction:column;align-items:flex-start}}
 @media (max-width:520px){.fcard .fv{padding:22px 22px 0;height:240px}.fcard.wide .fv{height:270px}.fcard .phones .phone{width:42%;max-width:140px}.fcard .phones{width:100%}}
 
 /* diagram playback */
@@ -395,3 +395,9 @@ svg.arch{width:100%;height:auto;display:block}
 .vt .reveal{opacity:1!important;transform:none!important;transition:none!important}
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.psrc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tx)}.psrc svg{width:17px;height:17px;flex:none}.psrc .tcl{width:20px;height:20px}
+.role .works{margin-top:14px}
+@media (max-width:520px){.sec-head{align-items:center;gap:10px}.sec-head h2{font-size:clamp(20px,6.2vw,25px);white-space:nowrap}.more{font-size:13px;padding:5px 10px}.sig{font-size:32px!important;white-space:nowrap}.page-top{padding-top:44px}}
+@media (max-width:520px){.edu::after{right:-62px;top:-62px}.view{white-space:nowrap}}
+@media (max-width:350px){.sec-head h2{font-size:18px}.more{font-size:12px;padding:4px 8px}}
