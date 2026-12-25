@@ -459,3 +459,11 @@ img.clogo{border-radius:9px;border:1px solid var(--ln);background:#fff}
 @media (min-width:861px){.about-top{grid-template-columns:208px minmax(0,1fr) 340px;gap:30px}.about-txt p{font-size:16.5px}.about-top .edu::after{right:-58px;top:-58px}}
 @media (min-width:861px) and (max-width:1020px){.about-top{grid-template-columns:180px minmax(0,1fr)}.about-top .edu{grid-column:1/-1}}
 @media (max-width:860px){.foto{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:50% 14%}.about-top{gap:22px;margin-top:22px}}
+.brand{position:relative;cursor:pointer}
+.brand .mono{border-radius:50%;transition:background .2s,transform .2s}.brand .bname{transition:color .2s}
+.brand:active .mono{transform:scale(.94)}
+.brand:focus-visible .mono{background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.brand::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 7px);transform:translateY(-4px);white-space:nowrap;background:var(--tx);color:var(--bg);font:700 12px var(--sans);padding:5px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.brand:focus-visible::after{opacity:1;transform:none}
+@media (hover:hover){.brand:hover .mono{background:color-mix(in srgb,var(--ac) 16%,transparent)}.brand:hover .bname{color:var(--ac)}.brand:hover::after{opacity:1;transform:none}}
+@media (hover:none){.brand::after{display:none}}
