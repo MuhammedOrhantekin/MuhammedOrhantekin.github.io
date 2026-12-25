@@ -474,7 +474,7 @@ img.clogo{border-radius:9px;border:1px solid var(--ln);background:#fff}
  radial-gradient(60vmax 46vmax at 12% -6%,color-mix(in srgb,var(--ac) 15%,transparent),transparent 70%),
  radial-gradient(58vmax 50vmax at 96% 38%,color-mix(in srgb,#6C8CFF 15%,transparent),transparent 70%),
  radial-gradient(60vmax 44vmax at 30% 108%,color-mix(in srgb,var(--ac) 12%,transparent),transparent 70%)}
-.bgart::before{-webkit-mask-image:none;mask-image:none;background-image:radial-gradient(color-mix(in srgb,var(--tx) 15%,transparent) 1px,transparent 1.4px)}
+.bgart::before{-webkit-mask-image:none;mask-image:none;background-image:radial-gradient(color-mix(in srgb,var(--tx) 7%,transparent) 1px,transparent 1.4px)}
 @media (min-width:861px){
  .bgart::after{content:"";position:absolute;left:28%;top:18%;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 13%,transparent),transparent);animation:drift 26s ease-in-out infinite alternate}
  .bgart .fl{stroke-dasharray:34 380;stroke-width:2;opacity:.95;animation-name:bgflow2}
@@ -497,7 +497,7 @@ img.clogo{border-radius:9px;border:1px solid var(--ln);background:#fff}
  radial-gradient(54vmax 46vmax at 102% 26%,rgba(122,140,255,.32),transparent 72%),
  radial-gradient(50vmax 40vmax at 58% 112%,rgba(84,180,245,.28),transparent 72%),
  radial-gradient(40vmax 34vmax at -4% 92%,rgba(60,205,170,.24),transparent 72%)}
-[data-theme=light] .bgart::before{opacity:1;background-image:radial-gradient(rgba(14,110,92,.34) 1.1px,transparent 1.5px)}
+[data-theme=light] .bgart::before{background-image:radial-gradient(rgba(16,24,40,.07) 1px,transparent 1.4px)}
 [data-theme=light] .bgart::after{background:radial-gradient(closest-side,rgba(122,140,255,.2),transparent)}
 [data-theme=light] .bgart path:not(.fl):not(.tr):not(.hd){opacity:.42}
 @media (max-width:860px){[data-theme=light] .bgart{background:
