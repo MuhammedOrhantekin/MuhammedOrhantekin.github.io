@@ -34,4 +34,4 @@ Ardından tarayıcıda `http://localhost:8000` adresini aç.
 
 ---
 
-Personal portfolio of Muhammed Orhantekin, a computer engineer working on backend development, distributed systems and cybersecurity. Built with plain HTML, CSS and JavaScript, available in Turkish and English.
+Personal portfolio of Muhammed Orhantekin, a computer engineer working on full stack development, distributed systems and cybersecurity. Built with plain HTML, CSS and JavaScript, available in Turkish and English.
