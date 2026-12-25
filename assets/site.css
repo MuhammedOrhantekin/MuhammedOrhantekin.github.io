@@ -38,13 +38,11 @@ img{max-width:100%;display:block}
 .lang button{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--mu)}
 .lang button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font-size:17px}
-.menu-btn{display:none}
 @media (max-width:860px){
- .menu-btn{display:grid}
- .nav{position:fixed;inset:66px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--ln);padding:8px 28px 18px;display:none}
- .nav.open{display:flex}
- .nav a.link{padding:12px 0;border-bottom:1px solid var(--ln);font-size:16px}
- .nav a.link[aria-current=page]{border-bottom-color:var(--ln);color:var(--ac)}
+ .site-header .wrap{flex-wrap:wrap;gap:0 16px}
+ .tools{min-height:62px}
+ .nav{order:3;width:100%;margin:0;gap:0 22px;justify-content:flex-start;padding-bottom:1px}
+ .nav a.link{padding:5px 0 9px;font-size:14px}
  .home .site-header{position:absolute}
 }
 
@@ -401,3 +399,31 @@ svg.arch{width:100%;height:auto;display:block}
 @media (max-width:520px){.sec-head{align-items:center;gap:10px}.sec-head h2{font-size:clamp(20px,6.2vw,25px);white-space:nowrap}.more{font-size:13px;padding:5px 10px}.sig{font-size:32px!important;white-space:nowrap}.page-top{padding-top:44px}}
 @media (max-width:520px){.edu::after{right:-62px;top:-62px}.view{white-space:nowrap}}
 @media (max-width:350px){.sec-head h2{font-size:18px}.more{font-size:12px;padding:4px 8px}}
+.clogo{width:42px;height:42px;flex:none;display:block}.clogo text{font-family:var(--sans)}
+.jh{display:flex;align-items:center;gap:12px}.jh .clogo{width:38px;height:38px}
+.hd .clogo+.co{margin-left:0}
+@media (max-width:520px){.hd .clogo{width:36px;height:36px}}
+.role .body::before{top:12px}
+@media (min-width:861px){.role .when{padding-top:9px}}
+@media (max-width:520px){.role .body::before{top:9px}.role .co{font-size:26px}.role .hd{gap:8px 10px}.hd .clogo+.co{max-width:calc(100% - 46px)}}
+@media (max-width:370px){.role .co{font-size:23px}}
+/* hero: ikon adları altta açılır, düğme yazısının üstüne gelmez */
+.hero .socials{margin-top:34px}
+.hero .socials a::after{bottom:auto;top:calc(100% + 8px);transform:translate(-50%,-4px)}
+.hero .socials a:hover::after,.hero .socials a:focus-visible::after{transform:translate(-50%,0)}
+.clogo rect:first-child{stroke:var(--ln);stroke-width:1}
+@media (max-width:520px){
+ .nav{justify-content:space-between;gap:0 8px}.nav a.link{font-size:13.5px}
+ .hero{padding-left:16px;padding-right:16px}
+ .hero .acts{flex-wrap:nowrap;gap:10px}.hero .acts .btn{padding:11px 15px;font-size:14px;white-space:nowrap}
+ .title .fixed{display:block}.title .sep{display:none}.title{min-height:3.4em}
+}
+@media (max-width:350px){.nav a.link{font-size:12.5px}.hero .acts .btn{padding:10px 11px;font-size:13px}}
+@media (max-width:520px){
+ .pmeta{gap:8px}.ptag,.psrc,.pmeta time{white-space:nowrap}.pmeta time{font-size:12px}.psrc{gap:5px;font-size:12.5px}
+ .ccard .acts,.mailbox .acts{flex-wrap:nowrap;gap:8px}.ccard .acts .btn,.mailbox .acts .btn{padding:10px 13px;font-size:13.5px;white-space:nowrap}
+ .archbox{padding:12px 8px}
+}
+@media (max-width:370px){.pmeta{flex-wrap:wrap;row-gap:4px}.wcard .wb{padding-left:18px;padding-right:18px}}
+@media (max-width:350px){.ccard .acts .btn,.mailbox .acts .btn{padding:9px 9px;font-size:12.5px}}
+@media (max-width:520px){.wcard .wb{padding-left:18px;padding-right:18px}.pmeta{gap:7px}.pmeta time{font-size:11.5px}}
