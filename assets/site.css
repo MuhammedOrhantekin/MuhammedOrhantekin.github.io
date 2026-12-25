@@ -505,3 +505,7 @@ img.clogo{border-radius:9px;border:1px solid var(--ln);background:#fff}
  radial-gradient(130vw 100vw at 110% 44%,rgba(122,140,255,.32),transparent 74%),
  radial-gradient(130vw 90vw at 0% 100%,rgba(84,180,245,.30),transparent 74%)}
  [data-theme=light] .bgart svg{opacity:.28}}
+/* sayfa altındaki son ikonun açıklaması ekran dışına taşmasın */
+.site-footer .socials a:last-child::after{left:auto;right:0;transform:translateY(4px)}
+.site-footer .socials a:last-child:hover::after,.site-footer .socials a:last-child:focus-visible::after{transform:none}
+@media (prefers-reduced-motion:reduce){.caret{display:none}}
