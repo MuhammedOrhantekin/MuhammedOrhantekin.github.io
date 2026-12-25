@@ -38,9 +38,10 @@ img{max-width:100%;display:block}
 .lang button{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--mu)}
 .lang button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
 .tabbar{display:none;position:fixed;z-index:30;left:0;right:0;bottom:0;justify-content:center;background:color-mix(in srgb,var(--s1) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:0 6px env(safe-area-inset-bottom);view-transition-name:tabbar}
-.tabbar a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;font-size:11.5px;font-weight:700;color:var(--mu)}
-.tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tabbar a[aria-current=page]{color:var(--ac)}
+.tabbar a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;font-size:11.5px;font-weight:700;color:var(--mu)}
+.tabbar .ti-w{display:grid;place-items:center;width:52px;height:28px;border-radius:999px;transition:background .2s}
+.tabbar svg{width:23px;height:23px;fill:currentColor;display:block}
+.tabbar a[aria-current=page]{color:var(--ac)}.tabbar a[aria-current=page] .ti-w{background:color-mix(in srgb,var(--ac) 15%,transparent)}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font-size:17px}
 @media (max-width:860px){
  .nav{display:none}
@@ -88,7 +89,7 @@ img{max-width:100%;display:block}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* reveal on scroll */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s),border-color .35s ease}
 .js .reveal.shown{opacity:1;transform:none}
 
 /* sections */
@@ -429,10 +430,28 @@ svg.arch{width:100%;height:auto;display:block}
 @media (max-width:350px){.ccard .acts .btn,.mailbox .acts .btn{padding:9px 9px;font-size:12.5px}}
 @media (max-width:520px){.wcard .wb{padding-left:18px;padding-right:18px}.pmeta{gap:7px}.pmeta time{font-size:11.5px}}
 img.clogo{border-radius:9px;border:1px solid var(--ln);background:#fff}
-/* .sel: dokunmatikte ekranın ortasındaki kart, fareyle üzerine gelinmiş gibi */
-.fcard,.prow,.wcard,.jcard{transition:border-color .25s,box-shadow .25s,transform .25s}
-.fcard.sel,.prow.sel,.wcard.sel,.jcard.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 14px 30px -18px color-mix(in srgb,var(--ac) 55%,transparent)}
-.view i{transition:background .25s,color .25s,transform .25s}
-.sel .view i{background:var(--tx);color:var(--bg);transform:translateX(3px)}
-.fcard.sel .win,.fcard.sel .phone,.prow.sel .win{transform:translateY(-5px)}
+/* .sel: dokunmatikte ekranın ortasındaki kart; yalnızca saydamlık değişir, hiçbir şey yer değiştirmez */
+@media (hover:none){
+ .fcard::after,.prow::after,.wcard::after,.jcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 2px var(--ac);opacity:0;transition:opacity .5s ease}
+ .sel::after{opacity:1}
+ .jcard{position:relative}
+ .view i{transition:background .5s ease,color .5s ease}
+ .sel .view i{background:var(--tx);color:var(--bg)}
+ .fcard:hover,.prow:hover,.wcard:hover,.jcard:hover{border-color:var(--ln);transform:none}
+ .fcard:hover .win,.fcard:hover .phone,.prow:hover .win,.view i,.fcard:hover .view i,.prow:hover .view i,.wcard:hover .view i{transform:none}
+}
 @media (max-width:350px){.tabbar a{font-size:10.5px}}
+@media (max-width:860px){.cgrid,.plinks{grid-template-columns:minmax(0,1fr)}.ccard,.plink{min-width:0}}
+@media (max-width:520px){.cpanel{padding:0;border:0;background:none;box-shadow:none}.ccard{padding:20px 18px}.ccard .acts .btn{flex:1 1 auto;min-width:0;justify-content:center;padding:11px 8px}.chd .cname{font-size:15.5px}}
+.site-header{transition:border-color .25s}
+.site-header:not(.scrolled){border-bottom-color:transparent}
+@media (max-width:860px){
+ .site-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}.home .site-header{background:transparent}
+ .tabbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--s1)}
+ .hero canvas{-webkit-mask-image:none;mask-image:none}
+ .hero::before{filter:none}
+ .bgart .fl,.bgart .tr,.bgart .hd{display:none}
+ .bgart svg,.bgart::before{-webkit-mask-image:none;mask-image:none}
+ .bgart::before{height:520px;bottom:auto;opacity:.5}
+ .bgart svg{opacity:.3}
+}

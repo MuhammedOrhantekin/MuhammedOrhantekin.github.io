@@ -54,6 +54,15 @@
     addEventListener('resize', pick); pick();
   }
 
+  /* telefon: süsler hafif çalışır, kaydırma takılmaz */
+  var lite = window.matchMedia('(max-width: 860px)').matches;
+  document.querySelectorAll('.rise').forEach(function (n) { n.addEventListener('animationend', function () { n.classList.remove('rise'); n.style.animationDelay = ''; }); });
+
+  /* üst çizgi yalnızca sayfa kaydırılınca görünür */
+  var sh = document.querySelector('.site-header'), was = null;
+  function headLine() { var on = window.pageYOffset > 6; if (on !== was) { was = on; sh.classList.toggle('scrolled', on); } }
+  window.addEventListener('scroll', headLine, { passive: true }); headLine();
+
   /* copy email */
   var cp = document.getElementById('copy');
   if (cp) cp.addEventListener('click', function () {
@@ -130,8 +139,11 @@
     root.style.setProperty('--p', m > 80 ? Math.min(1, y / m).toFixed(4) : 0);
     root.style.setProperty('--h', Math.min(1, y / (window.innerHeight * .7)).toFixed(3));
   }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
-  window.addEventListener('resize', progress); progress();
+  if (lite) root.style.setProperty('--h', 1);
+  else {
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+    window.addEventListener('resize', progress); progress();
+  }
 
   /* hero: the same network, drifting, with signals hopping between nodes */
   var cv = document.getElementById('grid');
@@ -140,7 +152,7 @@
     function colors() { ink = getComputedStyle(root).getPropertyValue('--pulse').trim(); if (reduce) draw(0); }
     window.__heroColors = function () { setTimeout(colors, 30); };
     function build() {
-      var d = window.devicePixelRatio || 1, G = Math.max(115, Math.min(165, cv.clientWidth / 9));
+      var d = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2), G = Math.max(115, Math.min(165, cv.clientWidth / 9));
       W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
       N = []; L = []; sig = [];
       for (var y = -G / 2; y < H + G; y += G) for (var x = -G / 2; x < W + G; x += G)
@@ -185,7 +197,10 @@
       });
     }
     function at(n, T) { return [n.x + Math.sin(T / 3800 + n.a) * 9, n.y + Math.cos(T / 4600 + n.a) * 9]; }
+    var lastT = 0;
     function draw(T) {
+      if (lite && !reduce && T - lastT < 30) { if (visible) requestAnimationFrame(draw); return; }
+      var step = lite ? .018 : .009; lastT = T;
       ctx.clearRect(0, 0, W, H);
       var P = N.map(function (n) { return at(n, T || 0); });
       ctx.strokeStyle = 'rgba(' + ink + ',.2)'; ctx.lineWidth = 1; ctx.beginPath();
@@ -193,12 +208,20 @@
       ctx.fillStyle = 'rgba(' + ink + ',.42)';
       P.forEach(function (p, i) { ctx.beginPath(); ctx.arc(p[0], p[1], N[i].r, 0, 6.29); ctx.fill(); });
       sig.forEach(function (s) {
-        if (!reduce) { s.p += .009; if (s.p >= 1) { var o = N[s.t].l.filter(function (q) { return q !== s.f; }); var nx = o.length ? o[Math.floor(Math.random() * o.length)] : s.f; s.f = s.t; s.t = nx; s.p = 0; } }
+        if (!reduce) { s.p += step; if (s.p >= 1) { var o = N[s.t].l.filter(function (q) { return q !== s.f; }); var nx = o.length ? o[Math.floor(Math.random() * o.length)] : s.f; s.f = s.t; s.t = nx; s.p = 0; } }
         var a = P[s.f], b = P[s.t], q = Math.max(0, s.p - .3), x0 = a[0] + (b[0] - a[0]) * q, y0 = a[1] + (b[1] - a[1]) * q, x1 = a[0] + (b[0] - a[0]) * s.p, y1 = a[1] + (b[1] - a[1]) * s.p;
         ctx.strokeStyle = 'rgba(' + ink + ',.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.fillStyle = 'rgba(' + ink + ',1)'; ctx.beginPath(); ctx.arc(x1, y1, 2.2, 0, 6.29); ctx.fill();
       });
       if (!reduce) react(P);
+      if (lite) {
+        ctx.globalCompositeOperation = 'destination-out';
+        var g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, H * .42); g.addColorStop(0, 'rgba(0,0,0,.88)'); g.addColorStop(.45, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        g = ctx.createLinearGradient(0, H * .72, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+        ctx.fillStyle = g; ctx.fillRect(0, H * .72, W, H * .28);
+        ctx.globalCompositeOperation = 'source-over';
+      }
       if (!reduce && visible) requestAnimationFrame(draw);
     }
     build(); colors();
