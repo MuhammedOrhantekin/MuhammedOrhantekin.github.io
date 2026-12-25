@@ -163,8 +163,7 @@
         P.forEach(function (p, i) {
           var d = Math.hypot(p[0] - ms[0], p[1] - ms[1]); if (d > R) return;
           var a = 1 - d / R;
-          ctx.strokeStyle = 'rgba(' + ink + ',' + (a * .85).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ms[0], ms[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
-          ctx.fillStyle = 'rgba(' + ink + ',' + (.4 + a * .6).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p[0], p[1], N[i].r + a * 3, 0, 6.29); ctx.fill();
+          ctx.fillStyle = 'rgba(' + ink + ',' + Math.min(1, .42 + a * 1.1).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p[0], p[1], N[i].r + a * 2.2, 0, 6.29); ctx.fill();
         });
       }
       var now = performance.now();
