@@ -455,3 +455,7 @@ img.clogo{border-radius:9px;border:1px solid var(--ln);background:#fff}
  .bgart::before{height:520px;bottom:auto;opacity:.5}
  .bgart svg{opacity:.3}
 }
+.foto{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 20%;border-radius:20px;border:1px solid var(--ln)}
+@media (min-width:861px){.about-top{grid-template-columns:208px minmax(0,1fr) 340px;gap:30px}.about-txt p{font-size:16.5px}.about-top .edu::after{right:-58px;top:-58px}}
+@media (min-width:861px) and (max-width:1020px){.about-top{grid-template-columns:180px minmax(0,1fr)}.about-top .edu{grid-column:1/-1}}
+@media (max-width:860px){.foto{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:50% 14%}.about-top{gap:22px;margin-top:22px}}
