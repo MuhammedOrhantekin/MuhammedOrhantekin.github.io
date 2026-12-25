@@ -37,12 +37,16 @@ img{max-width:100%;display:block}
 .lang{display:flex;border:1px solid var(--ln);border-radius:999px;padding:2px}
 .lang button{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--mu)}
 .lang button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.tabbar{display:none;position:fixed;z-index:30;left:0;right:0;bottom:0;justify-content:center;background:color-mix(in srgb,var(--s1) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:0 6px env(safe-area-inset-bottom);view-transition-name:tabbar}
+.tabbar a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;font-size:11.5px;font-weight:700;color:var(--mu)}
+.tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current=page]{color:var(--ac)}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font-size:17px}
 @media (max-width:860px){
- .site-header .wrap{flex-wrap:wrap;gap:0 16px}
- .tools{min-height:62px}
- .nav{order:3;width:100%;margin:0;gap:0 22px;justify-content:flex-start;padding-bottom:1px}
- .nav a.link{padding:5px 0 9px;font-size:14px}
+ .nav{display:none}
+ .tabbar{display:flex}
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .hero .scroll{bottom:78px}
  .home .site-header{position:absolute}
 }
 
@@ -285,7 +289,6 @@ svg.arch{width:100%;height:auto;display:block}
 .role:last-child{padding-bottom:0}
 .role .when{text-align:right;padding-top:5px;font-size:14px;font-weight:800}
 .role .body{position:relative;padding-left:30px;border-left:2px solid var(--ln)}
-.role:last-child .body{border-left-color:transparent}
 .role .body::before{content:"";position:absolute;left:-9px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
 .role .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .role .co{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1}
@@ -385,7 +388,6 @@ svg.arch{width:100%;height:auto;display:block}
 @keyframes strun{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 /* timeline fill */
 .tl.live .body::after{content:"";position:absolute;left:-2px;top:14px;width:2px;height:calc((100% - 14px)*var(--f,0));background:var(--ac)}
-.tl.live .role:last-child .body::after{display:none}
 .tl.live .body::before{z-index:1;border-color:var(--ln);transition:border-color .3s,background .3s,box-shadow .3s}
 .tl.live .body.on::before{border-color:var(--ac);background:var(--ac);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 18%,transparent)}
 /* card opens into its page */
@@ -413,12 +415,11 @@ svg.arch{width:100%;height:auto;display:block}
 .hero .socials a:hover::after,.hero .socials a:focus-visible::after{transform:translate(-50%,0)}
 .clogo rect:first-child{stroke:var(--ln);stroke-width:1}
 @media (max-width:520px){
- .nav{justify-content:space-between;gap:0 8px}.nav a.link{font-size:13.5px}
  .hero{padding-left:16px;padding-right:16px}
  .hero .acts{flex-wrap:nowrap;gap:10px}.hero .acts .btn{padding:11px 15px;font-size:14px;white-space:nowrap}
  .title .fixed{display:block}.title .sep{display:none}.title{min-height:3.4em}
 }
-@media (max-width:350px){.nav a.link{font-size:12.5px}.hero .acts .btn{padding:10px 11px;font-size:13px}}
+@media (max-width:350px){.hero .acts .btn{padding:10px 11px;font-size:13px}}
 @media (max-width:520px){
  .pmeta{gap:8px}.ptag,.psrc,.pmeta time{white-space:nowrap}.pmeta time{font-size:12px}.psrc{gap:5px;font-size:12.5px}
  .ccard .acts,.mailbox .acts{flex-wrap:nowrap;gap:8px}.ccard .acts .btn,.mailbox .acts .btn{padding:10px 13px;font-size:13.5px;white-space:nowrap}
@@ -427,3 +428,11 @@ svg.arch{width:100%;height:auto;display:block}
 @media (max-width:370px){.pmeta{flex-wrap:wrap;row-gap:4px}.wcard .wb{padding-left:18px;padding-right:18px}}
 @media (max-width:350px){.ccard .acts .btn,.mailbox .acts .btn{padding:9px 9px;font-size:12.5px}}
 @media (max-width:520px){.wcard .wb{padding-left:18px;padding-right:18px}.pmeta{gap:7px}.pmeta time{font-size:11.5px}}
+img.clogo{border-radius:9px;border:1px solid var(--ln);background:#fff}
+/* .sel: dokunmatikte ekranın ortasındaki kart, fareyle üzerine gelinmiş gibi */
+.fcard,.prow,.wcard,.jcard{transition:border-color .25s,box-shadow .25s,transform .25s}
+.fcard.sel,.prow.sel,.wcard.sel,.jcard.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 14px 30px -18px color-mix(in srgb,var(--ac) 55%,transparent)}
+.view i{transition:background .25s,color .25s,transform .25s}
+.sel .view i{background:var(--tx);color:var(--bg);transform:translateX(3px)}
+.fcard.sel .win,.fcard.sel .phone,.prow.sel .win{transform:translateY(-5px)}
+@media (max-width:350px){.tabbar a{font-size:10.5px}}

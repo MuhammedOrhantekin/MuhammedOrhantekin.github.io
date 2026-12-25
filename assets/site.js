@@ -40,13 +40,19 @@
   });
   setLang(get('mo-lang') === 'en' ? 'en' : 'tr');
 
-  /* mobile menu */
-  var mb = document.getElementById('menu'), nav = document.getElementById('nav');
-  if (mb && nav) mb.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    mb.setAttribute('aria-expanded', String(open));
-    mb.innerHTML = '<i class="ti ti-' + (open ? 'x' : 'menu-2') + '" aria-hidden="true"></i>';
-  });
+  /* dokunmatik ekran: ortadaki kart seçili görünür */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.fcard,.prow,.wcard,.jcard'));
+  if (cards.length && window.matchMedia('(hover: none)').matches) {
+    var tick = false, pick = function () {
+      tick = false;
+      var mid = innerHeight * .5, best = null;
+      cards.forEach(function (c) { var r = c.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) best = c; });
+      if (best) cards.forEach(function (c) { c.classList.toggle('sel', c === best); });
+      else if (cards[0].getBoundingClientRect().top > mid) cards[0].classList.remove('sel');
+    };
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(pick); } }, { passive: true });
+    addEventListener('resize', pick); pick();
+  }
 
   /* copy email */
   var cp = document.getElementById('copy');
