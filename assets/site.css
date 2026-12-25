@@ -189,10 +189,9 @@ html[data-theme=light] .cv0{--cv:#E8EDFF;--ink:#4463D6}html[data-theme=light] .c
 .wb .view{margin-top:auto;padding-top:16px}
 .pmeta time{margin-left:auto;font-size:13px;font-weight:600;color:var(--mu)}
 
-.vis.full{padding:0;position:relative}
-.vis .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.prow:hover .shot{transform:scale(1.025)}
-.vis.full{min-height:352px}
+.vis.full{padding:28px 36px}
+.browser.win{max-width:430px;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.prow:hover .win{transform:translateY(-4px)}
 .d-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
 .d-meta .tags{margin:0}
 
@@ -348,7 +347,7 @@ svg.arch{width:100%;height:auto;display:block}
  .role{grid-template-columns:1fr}.role .when{text-align:left;padding:0 0 8px 30px}
  .post{grid-template-columns:1fr 40px}.post time{grid-column:span 2;padding:0}
  .side{position:static}
- .vis{min-height:240px}.vis.full{min-height:0;aspect-ratio:56/38}
+ .vis{min-height:240px}.vis.full{min-height:0;padding:22px}
 }
 @media (max-width:640px){.d-hero .phones{flex-wrap:wrap}.d-hero .phones .phone{flex:0 0 calc(50% - 8px)}}
 @media (max-width:860px){.bgart svg{width:150px;opacity:.5}}
